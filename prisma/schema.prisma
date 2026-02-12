@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  OPERATOR
+  ADMIN
+}
+
+enum VehicleType {
+  CAR
+  BIKE
+}
+
+enum RentalStatus {
+  PENDING
+  WAITING_ACCEPTANCE
+  ACCEPTED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String?   @unique
+  mobile        String?   @unique
+  password      String?
+  name          String?
+  role          UserRole  @default(USER)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  provider      String?   // google, facebook, credentials
+  providerId    String?
+
+  licenses      License[]
+  rentals       Rental[]
+  messagesSent  Message[] @relation("SentMessages")
+  messagesReceived Message[] @relation("ReceivedMessages")
+}
+
+model License {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  imageUrl    String
+  verified    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Operator {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+model Vehicle {
+  id          String      @id @default(cuid())
+  type        VehicleType
+  name        String
+  description String?
+  imageUrl    String?
+  costPerDay  Float       @default(0)
+  costPerHour Float       @default(0)
+  // New optional slots for medium duration pricing
+  costPerSixHours   Float @default(0)
+  costPerTwelveHours Float @default(0)
+  available   Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  rentals     Rental[]
+}
+
+model Rental {
+  id              String       @id @default(cuid())
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleId       String
+  vehicle         Vehicle      @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  status          RentalStatus @default(PENDING)
+  lpuRegistration String?
+  licenseId       String?
+  startTime       DateTime?
+  endTime         DateTime?
+  dispatchTimerEnd DateTime?   // When operator accepts, this gets set - timer stops
+  totalCost       Float?
+  notes           String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  messages        Message[]
+}
+
+model Message {
+  id         String   @id @default(cuid())
+  rentalId   String
+  rental     Rental   @relation(fields: [rentalId], references: [id], onDelete: Cascade)
+  senderId   String?  // User id when user sends
+  sender     User?    @relation("SentMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  receiverId String
+  receiver   User     @relation("ReceivedMessages", fields: [receiverId], references: [id], onDelete: Cascade)
+  senderType String?  // "operator" | "admin" - when not user
+  content    String
+  createdAt  DateTime @default(now())
+}
+
+model SystemConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  updatedAt   DateTime @updatedAt
+}

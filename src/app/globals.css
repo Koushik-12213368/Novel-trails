@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #08080b;
+  --bg-card: #12121a;
+  --bg-elevated: #1a1a24;
+  --accent-cyan: #22d3ee;
+  --accent-pink: #f472b6;
+  --accent-purple: #a78bfa;
+  --accent-green: #34d399;
+  --text-primary: #fafafa;
+  --text-muted: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.08);
+  --glow-cyan: 0 0 40px -10px rgba(34, 211, 238, 0.4);
+  --glow-pink: 0 0 40px -10px rgba(244, 114, 182, 0.3);
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-display: var(--font-syne), var(--font-outfit), system-ui;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-syne), var(--font-outfit), system-ui;
+}
+
+/* Input styles */
+.input-genz {
+  @apply w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/10 text-white placeholder:text-zinc-500;
+  @apply focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:border-cyan-400/50;
+  @apply transition-all duration-200;
+}
+
+/* Button primary */
+.btn-primary {
+  @apply px-6 py-3 rounded-2xl font-semibold transition-all duration-200;
+  @apply bg-gradient-to-r from-cyan-400 to-cyan-500 text-black;
+  @apply hover:shadow-[0_0_30px_-5px_rgba(34,211,238,0.5)] hover:scale-[1.02] active:scale-[0.98];
+}
+
+/* Button ghost */
+.btn-ghost {
+  @apply px-6 py-3 rounded-2xl font-semibold transition-all duration-200;
+  @apply bg-white/5 border border-white/10 text-white;
+  @apply hover:bg-white/10 hover:border-white/20;
+}
+
+/* Card glass */
+.card-glass {
+  @apply rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+}
+
+/* Card hover */
+.card-hover {
+  @apply transition-all duration-300 hover:border-cyan-400/30 hover:shadow-[0_0_40px_-15px_rgba(34,211,238,0.2)];
+}
