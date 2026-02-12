@@ -36,7 +36,7 @@ export default async function RentalDetailPage({
         <p className="text-zinc-500 mt-1">{rental.vehicle.type} · <span className="text-zinc-400">{rental.status.replace(/_/g, ' ')}</span></p>
 
         {rental.status === 'WAITING_ACCEPTANCE' && (
-          <RentalTimer rentalId={rental.id} dispatchTimerEnd={rental.dispatchTimerEnd?.toISOString()} />
+          <RentalTimer rentalId={rental.id} dispatchTimerEnd={rental.dispatchTimerEnd?.toISOString() ?? null} />
         )}
         {rental.dispatchTimerEnd && rental.status === 'ACCEPTED' && (
           <div className="mt-4 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">

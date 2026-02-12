@@ -8,10 +8,9 @@ type Vehicle = {
   type: string
   name: string
   description: string | null
+  imageUrl?: string | null
   costPerDay: number
   costPerHour: number
-  costPerSixHours: number
-  costPerTwelveHours: number
   available: boolean
 }
 
@@ -25,8 +24,6 @@ export default function OperatorVehiclesPage() {
     imageUrl: '',
     costPerDay: '',
     costPerHour: '',
-    costPerSixHours: '',
-    costPerTwelveHours: '',
   })
   const [loading, setLoading] = useState(false)
   const [deletingId, setDeletingId] = useState<string | null>(null)
@@ -49,8 +46,6 @@ export default function OperatorVehiclesPage() {
         imageUrl: form.imageUrl || null,
         costPerDay: Number(form.costPerDay) || 0,
         costPerHour: Number(form.costPerHour) || 0,
-        costPerSixHours: Number(form.costPerSixHours) || 0,
-        costPerTwelveHours: Number(form.costPerTwelveHours) || 0,
       }),
     })
     setLoading(false)
@@ -62,23 +57,15 @@ export default function OperatorVehiclesPage() {
       imageUrl: '',
       costPerDay: '',
       costPerHour: '',
-      costPerSixHours: '',
-      costPerTwelveHours: '',
     })
     load()
   }
 
-  const updatePrice = async (
-    id: string,
-    costPerDay: number,
-    costPerHour: number,
-    costPerSixHours: number,
-    costPerTwelveHours: number,
-  ) => {
+  const updatePrice = async (id: string, costPerDay: number, costPerHour: number) => {
     await fetch(`/api/vehicles/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ costPerDay, costPerHour, costPerSixHours, costPerTwelveHours }),
+      body: JSON.stringify({ costPerDay, costPerHour }),
     })
     load()
   }
@@ -156,20 +143,6 @@ export default function OperatorVehiclesPage() {
               onChange={(e) => setForm((f) => ({ ...f, costPerHour: e.target.value }))}
               className="input-genz"
             />
-            <input
-              type="number"
-              placeholder="Cost per 6 hours (₹)"
-              value={form.costPerSixHours}
-              onChange={(e) => setForm((f) => ({ ...f, costPerSixHours: e.target.value }))}
-              className="input-genz"
-            />
-            <input
-              type="number"
-              placeholder="Cost per 12 hours (₹)"
-              value={form.costPerTwelveHours}
-              onChange={(e) => setForm((f) => ({ ...f, costPerTwelveHours: e.target.value }))}
-              className="input-genz"
-            />
           </div>
           {uploadingImage && <p className="text-zinc-500 text-sm">Uploading image...</p>}
           <button type="submit" disabled={loading} className="btn-primary">
@@ -194,24 +167,16 @@ function VehicleRow({
   deleting,
 }: {
   vehicle: Vehicle
-  onUpdate: (id: string, day: number, hr: number, six: number, twelve: number) => void
+  onUpdate: (id: string, day: number, hr: number) => void
   onDelete: (id: string) => void
   deleting: boolean
 }) {
   const [day, setDay] = useState(String(vehicle.costPerDay))
   const [hr, setHr] = useState(String(vehicle.costPerHour))
-  const [six, setSix] = useState(String(vehicle.costPerSixHours ?? 0))
-  const [twelve, setTwelve] = useState(String(vehicle.costPerTwelveHours ?? 0))
   const [edit, setEdit] = useState(false)
 
   const save = () => {
-    onUpdate(
-      vehicle.id,
-      Number(day) || 0,
-      Number(hr) || 0,
-      Number(six) || 0,
-      Number(twelve) || 0,
-    )
+    onUpdate(vehicle.id, Number(day) || 0, Number(hr) || 0)
     setEdit(false)
   }
 
@@ -230,8 +195,6 @@ function VehicleRow({
           <>
             <input type="number" value={day} onChange={(e) => setDay(e.target.value)} className="input-genz w-24" placeholder="Day" />
             <input type="number" value={hr} onChange={(e) => setHr(e.target.value)} className="input-genz w-24" placeholder="Hr" />
-            <input type="number" value={six} onChange={(e) => setSix(e.target.value)} className="input-genz w-24" placeholder="6 hr" />
-            <input type="number" value={twelve} onChange={(e) => setTwelve(e.target.value)} className="input-genz w-24" placeholder="12 hr" />
             <button onClick={save} className="px-3 py-2 rounded-xl text-sm font-medium bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">Save</button>
           </>
         ) : (

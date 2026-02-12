@@ -50,33 +50,9 @@ async function main() {
   const count = await prisma.vehicle.count()
   if (count === 0) {
     const vehicles = [
-      {
-        type: 'CAR',
-        name: 'Honda City',
-        description: 'Sedan, 5 seats',
-        costPerDay: 1500,
-        costPerHour: 200,
-        costPerSixHours: 900,
-        costPerTwelveHours: 1300,
-      },
-      {
-        type: 'CAR',
-        name: 'Maruti Swift',
-        description: 'Hatchback',
-        costPerDay: 1200,
-        costPerHour: 150,
-        costPerSixHours: 750,
-        costPerTwelveHours: 1050,
-      },
-      {
-        type: 'BIKE',
-        name: 'Honda Activa',
-        description: 'Scooter',
-        costPerDay: 400,
-        costPerHour: 50,
-        costPerSixHours: 250,
-        costPerTwelveHours: 325,
-      },
+      { type: 'CAR', name: 'Honda City', description: 'Sedan, 5 seats', costPerDay: 1500, costPerHour: 200 },
+      { type: 'CAR', name: 'Maruti Swift', description: 'Hatchback', costPerDay: 1200, costPerHour: 150 },
+      { type: 'BIKE', name: 'Honda Activa', description: 'Scooter', costPerDay: 400, costPerHour: 50 },
     ]
     for (const v of vehicles) {
       await prisma.vehicle.create({ data: v })

@@ -34,9 +34,7 @@ export default async function DashboardPage() {
               <h2 className="font-display text-lg font-semibold text-white mt-1 group-hover:text-cyan-400 transition-colors">{v.name}</h2>
               <p className="text-zinc-500 text-sm mt-1 line-clamp-1">{v.description || 'Ready to roll'}</p>
               <div className="mt-4 flex justify-between items-center">
-                <span className="text-zinc-400 text-sm">
-                  ₹{v.costPerHour}/hr · ₹{v.costPerSixHours ?? 0}/6hr · ₹{v.costPerTwelveHours ?? 0}/12hr · ₹{v.costPerDay}/day
-                </span>
+                <span className="text-zinc-400 text-sm">₹{v.costPerDay}/day · ₹{v.costPerHour}/hr</span>
                 <span className="px-4 py-2 rounded-xl text-sm font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 group-hover:bg-cyan-500/20 transition-colors">
                   Rent →
                 </span>

@@ -13,8 +13,6 @@ export default function RentPage() {
     type: string
     costPerDay: number
     costPerHour: number
-    costPerSixHours?: number
-    costPerTwelveHours?: number
     imageUrl?: string | null
   } | null>(null)
   const [lpuReg, setLpuReg] = useState('')
@@ -92,9 +90,7 @@ export default function RentPage() {
           <img src={vehicle.imageUrl} alt={vehicle.name} className="w-full h-48 object-cover rounded-xl border border-white/10" />
         </div>
       )}
-      <p className="text-zinc-500 mb-8">
-        ₹{vehicle.costPerHour}/hr · ₹{vehicle.costPerSixHours ?? 0}/6hr · ₹{vehicle.costPerTwelveHours ?? 0}/12hr · ₹{vehicle.costPerDay}/day
-      </p>
+      <p className="text-zinc-500 mb-8">₹{vehicle.costPerDay}/day · ₹{vehicle.costPerHour}/hr</p>
 
       <div className="card-glass border border-white/10 p-6 sm:p-8 space-y-6">
         <div>

@@ -79,9 +79,6 @@ model Vehicle {
   imageUrl    String?
   costPerDay  Float       @default(0)
   costPerHour Float       @default(0)
-  // New optional slots for medium duration pricing
-  costPerSixHours   Float @default(0)
-  costPerTwelveHours Float @default(0)
   available   Boolean     @default(true)
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt

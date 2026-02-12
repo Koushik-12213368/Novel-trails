@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
   const body = await req.json()
-  const { type, name, description, imageUrl, costPerDay, costPerHour, costPerSixHours, costPerTwelveHours } = body
+  const { type, name, description, imageUrl, costPerDay, costPerHour } = body
   const vehicle = await prisma.vehicle.create({
     data: {
       type,
@@ -25,8 +25,6 @@ export async function POST(req: Request) {
       imageUrl: imageUrl ?? null,
       costPerDay: Number(costPerDay) || 0,
       costPerHour: Number(costPerHour) || 0,
-      costPerSixHours: Number(costPerSixHours) || 0,
-      costPerTwelveHours: Number(costPerTwelveHours) || 0,
     },
   })
   return NextResponse.json(vehicle)

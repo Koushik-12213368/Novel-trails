@@ -22,8 +22,6 @@ export async function PATCH(
       ...(body.imageUrl != null && { imageUrl: body.imageUrl }),
       ...(body.costPerDay != null && { costPerDay: Number(body.costPerDay) }),
       ...(body.costPerHour != null && { costPerHour: Number(body.costPerHour) }),
-      ...(body.costPerSixHours != null && { costPerSixHours: Number(body.costPerSixHours) }),
-      ...(body.costPerTwelveHours != null && { costPerTwelveHours: Number(body.costPerTwelveHours) }),
       ...(body.available != null && { available: body.available }),
     },
   })
